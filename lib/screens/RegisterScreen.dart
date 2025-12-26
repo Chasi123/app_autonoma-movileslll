@@ -16,10 +16,7 @@ Widget formularioRegister(BuildContext context) {
   final TextEditingController correo = TextEditingController();
   final TextEditingController contrasena = TextEditingController();
 
-  return Padding(
-    padding: const EdgeInsets.all(20.0),
-    child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
+  return Column(
       children: [
         const Icon(Icons.app_registration, size: 80),
         const SizedBox(height: 20),
@@ -44,20 +41,18 @@ Widget formularioRegister(BuildContext context) {
         const SizedBox(height: 20),
         FilledButton(
           onPressed: () {
-            // Pasamos los datos en el orden correcto
             registrarUsuario(correo.text, contrasena.text, context);
           },
           child: const Text("Registrar"),
         ),
       ],
-    ),
   );
 }
 
 Future<void> registrarUsuario(String correo, String contrasena, BuildContext context) async {
   try {
     await FirebaseAuth.instance.createUserWithEmailAndPassword(
-      email: correo.trim(), // trim() limpia espacios en blanco accidentales
+      email: correo, 
       password: contrasena,
     );
     Navigator.pushNamed(context, '/login');

@@ -15,15 +15,12 @@ class Vistasscreens extends StatelessWidget {
 }
 
 Widget Vistas(BuildContext context) {
-  // Controladores para el formulario
   final TextEditingController titulo = TextEditingController();
   final TextEditingController descripcion = TextEditingController();
   final TextEditingController precio = TextEditingController();
 
   return Center(
-    child: Padding(
-      padding: const EdgeInsets.all(20.0),
-      child: Column(
+    child: Column(
         children: [
           const Icon(Icons.account_tree_outlined, size: 60, color: Colors.blue),
           const SizedBox(height: 20),
@@ -49,7 +46,6 @@ Widget Vistas(BuildContext context) {
           const SizedBox(height: 20),
 
           SizedBox(
-            width: double.infinity,
             child: FilledButton.icon(
               onPressed: () => guardarGasto(titulo.text, descripcion.text, precio.text, context),
               icon: const Icon(Icons.save),
@@ -60,7 +56,6 @@ Widget Vistas(BuildContext context) {
           const Divider(height: 50),
 
           SizedBox(
-            width: double.infinity,
             child: ElevatedButton.icon(
               onPressed: () => Navigator.pushNamed(context, '/vistatTotal'),
               icon: const Icon(Icons.list),
@@ -79,12 +74,11 @@ Widget Vistas(BuildContext context) {
             label: const Text("Cerrar Sesión", style: TextStyle(color: Colors.red)),
           ),
         ],
-      ),
     ),
   );
 }
 
-// Función para guardar en Firebase Realtime Database
+
 Future<void> guardarGasto(String t, String d, String p, BuildContext context) async {
   final String? uid = FirebaseAuth.instance.currentUser?.uid;
 
@@ -96,8 +90,7 @@ Future<void> guardarGasto(String t, String d, String p, BuildContext context) as
       "descripcion": d,
       "precio": p,
     });
-    
-    // Feedback simple
+
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text("Gasto registrado correctamente")),
     );

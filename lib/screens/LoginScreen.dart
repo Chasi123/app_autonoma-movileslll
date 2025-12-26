@@ -14,10 +14,7 @@ Widget formularioLogin(BuildContext context) {
   final TextEditingController correo = TextEditingController();
   final TextEditingController contrasena = TextEditingController();
 
-  return Padding(
-    padding: const EdgeInsets.all(20.0),
-    child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
+  return Column(
       children: [
         const Icon(Icons.login, size: 80),
         const SizedBox(height: 20),
@@ -47,7 +44,6 @@ Widget formularioLogin(BuildContext context) {
           child: const Text("Iniciar Sesión"),
         ),
       ],
-    ),
   );
 }
 
